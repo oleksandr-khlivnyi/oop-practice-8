@@ -1,0 +1,42 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class ZooAnimal
+{
+private:
+    string name;
+    int a, b, c;
+
+public:
+    void Create(string n, int x, int y, int z)
+    {
+        name = n;
+        a = x;
+        b = y;
+        c = z;
+    }
+
+    void showName()
+    {
+        cout << name << endl;
+    }
+
+    void Destroy()
+    {
+        name = "";
+    }
+};
+
+int main()
+{
+    ZooAnimal bozo;
+    bozo.Create("Bozo", 408, 1027, 400);
+
+    cout << "This animal's name is ";
+    bozo.showName();
+
+    bozo.Destroy();
+
+    return 0;
+}
