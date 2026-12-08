@@ -1,42 +1,98 @@
+
 #include <iostream>
 #include <string>
 using namespace std;
 
-class ZooAnimal
-{
+enum scale {ounces, kilograms};
+
+class ZooAnimal {
 private:
     string name;
-    int a, b, c;
+    int cageNumber;
+    int weightDate;
+    int weight;
 
 public:
-    void Create(string n, int x, int y, int z)
-    {
+    ZooAnimal(string n, int c, int d, int w) {
+        Create(n, c, d, w);
+    }
+
+    ZooAnimal() {
+        Create("Nameless", 9999, 101, 100);
+    }
+
+    void Create(string n, int c, int d, int w) {
         name = n;
-        a = x;
-        b = y;
-        c = z;
+        cageNumber = c;
+        weightDate = d;
+        weight = w;
     }
 
-    void showName()
-    {
-        cout << name << endl;
+    ~ZooAnimal() {}
+
+    void Destroy() {}
+
+    void changeWeight(int pounds);
+    void changeWeightDate(int today);
+    void reptWeight(scale which);
+
+    string reptName() {
+        return name;
     }
 
-    void Destroy()
-    {
-        name = "";
+    int reptWeight() {
+        return weight;
     }
+
+    int reptWeightDate() {
+        return weightDate;
+    }
+
+    int daysSinceLastWeighed(int today);
 };
 
-int main()
-{
-    ZooAnimal bozo;
-    bozo.Create("Bozo", 408, 1027, 400);
+int ZooAnimal::daysSinceLastWeighed(int today) {
+    int months[] = {31, 28, 31, 30, 31, 30,
+                    31, 31, 30, 31, 30, 31};
 
-    cout << "This animal's name is ";
-    bozo.showName();
+    int day1 = weightDate % 100;
+    int month1 = weightDate / 100;
 
-    bozo.Destroy();
+    int day2 = today % 100;
+    int month2 = today / 100;
+
+    for (int i = 0; i < month1 - 1; i++) {
+        day1 += months[i];
+    }
+
+    for (int i = 0; i < month2 - 1; i++) {
+        day2 += months[i];
+    }
+
+    int days = day2 - day1;
+
+    if (days < 0) {
+        days += 365;
+    }
+
+    return days;
+}
+
+int main() {
+    ZooAnimal bozo("Bozo", 408, 1027, 400);
+
+    cout << "Name: " << bozo.reptName() << endl;
+    cout << "Weight: " << bozo.reptWeight() << endl;
+    cout << "Weight date: " << bozo.reptWeightDate() << endl;
+    cout << "Days since last weighed: " 
+         << bozo.daysSinceLastWeighed(1105) << endl;
+
+    ZooAnimal animal;
+
+    cout << endl;
+    cout << "Name: " << animal.reptName() << endl;
+    cout << "Weight: " << animal.reptWeight() << endl;
+    cout << "Weight date: " << animal.reptWeightDate() << endl;
 
     return 0;
 }
