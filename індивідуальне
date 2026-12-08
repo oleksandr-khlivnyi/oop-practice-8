@@ -1,1 +1,49 @@
 
+#include <iostream>
+using namespace std;
+
+class Date {
+private:
+    int year;
+    int month;
+    int day;
+
+public:
+    void input() {
+        cout << "Enter year: ";
+        cin >> year;
+
+        cout << "Enter month: ";
+        cin >> month;
+
+        cout << "Enter day: ";
+        cin >> day;
+    }
+
+    void output() {
+        cout << "Date: " << day << "." << month << "." << year << endl;
+    }
+
+    void season() {
+        if (month == 12 || month == 1 || month == 2)
+            cout << "Season: Winter" << endl;
+        else if (month >= 3 && month <= 5)
+            cout << "Season: Spring" << endl;
+        else if (month >= 6 && month <= 8)
+            cout << "Season: Summer" << endl;
+        else if (month >= 9 && month <= 11)
+            cout << "Season: Autumn" << endl;
+        else
+            cout << "Incorrect month" << endl;
+    }
+};
+
+int main() {
+    Date date;
+
+    date.input();
+    date.output();
+    date.season();
+
+    return 0;
+}
